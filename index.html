@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Party Split 🍻</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Syne (display) + DM Sans (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- html2canvas for export -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+
+  <!-- ─── HEADER ─────────────────────────────────────────── -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="logo-wrap">
+        <span class="logo-icon">🍻</span>
+        <span class="logo-text">Party<span class="logo-accent">Split</span></span>
+      </div>
+
+      <!-- Dark / Light toggle -->
+      <button id="themeToggle" class="theme-btn" aria-label="Toggle theme">
+        <span class="theme-icon" id="themeIcon">☀️</span>
+        <span class="theme-label" id="themeLabel">Light</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ─── MAIN ────────────────────────────────────────────── -->
+  <main class="main-container">
+
+    <!-- ══ STEP 1 · ADD PEOPLE ══════════════════════════════ -->
+    <section class="card fade-in" id="peopleSection">
+      <div class="card-header">
+        <h2 class="section-title">👥 ก๊วนเพื่อนซี้</h2>
+        <span class="pill" id="peopleCount">0 people</span>
+      </div>
+
+      <div class="input-row">
+        <input
+          id="personInput"
+          type="text"
+          class="app-input"
+          placeholder="ชื่อเพื่อน"
+          maxlength="24"
+          autocomplete="off"
+        />
+        <button id="addPersonBtn" class="btn btn-primary">เพิ่ม</button>
+      </div>
+
+      <!-- People tags container -->
+      <div id="peopleList" class="people-list"></div>
+    </section>
+
+    <!-- ══ STEP 2 · ADD ITEMS ════════════════════════════════ -->
+    <section class="card fade-in delay-1" id="itemSection">
+      <div class="card-header">
+        <h2 class="section-title">🍻 เพิ่มรายการ</h2>
+        <span class="pill" id="itemCount">0 items</span>
+      </div>
+
+      <!-- Item name + price row -->
+      <div class="input-row">
+        <input
+          id="itemNameInput"
+          type="text"
+          class="app-input"
+          placeholder="รายการของที่จะหาร"
+          maxlength="40"
+          autocomplete="off"
+        />
+        <input
+          id="itemPriceInput"
+          type="number"
+          class="app-input price-input"
+          placeholder="฿ ราคา"
+          min="0"
+          step="0.01"
+        />
+      </div>
+
+      <!-- Participants -->
+      <div id="participantsSection" class="subsection hidden">
+        <p class="subsection-label">ใครหารด้วยมั่ง</p>
+        <div id="participantCheckboxes" class="checkbox-grid"></div>
+
+        <!-- Payer -->
+        <p class="subsection-label mt-3">ใครจ่าย</p>
+        <div id="payerRadios" class="radio-grid"></div>
+
+        <button id="addItemBtn" class="btn btn-accent w-full mt-4">
+          ➕ เพิ่มรายการ
+        </button>
+      </div>
+
+      <p id="addPeopleHint" class="hint-text">เพิ่มชื่อเพื่นอย่างน้อย 2 คน เพื่อเพิ่มรายการ</p>
+
+      <!-- Items list -->
+      <div id="itemList" class="item-list"></div>
+    </section>
+
+    <!-- ══ STEP 3 · RESULTS ══════════════════════════════════ -->
+    <section class="card fade-in delay-2" id="resultSection">
+      <div class="card-header">
+        <h2 class="section-title">💸 หารเรียบร้อย</h2>
+        <button id="downloadBtn" class="btn btn-ghost btn-sm">📸 โหลดรูป</button>
+      </div>
+
+      <div id="resultContent">
+        <p id="noItemsHint" class="hint-text">เพิ่มรายการ เพื่อหาร</p>
+
+        <!-- Summary cards -->
+        <div id="summaryGrid" class="summary-grid hidden"></div>
+
+        <!-- Transactions -->
+        <div id="transactionsWrap" class="hidden">
+          <p class="subsection-label mt-4">🔁 หนี้เพื่อนที่ต้องจ่าย</p>
+          <div id="transactionList" class="transaction-list"></div>
+        </div>
+
+        <!-- Total badge -->
+        <div id="totalBadge" class="total-badge hidden">
+          <span>รวมทั้งหมด</span>
+          <span id="totalAmount" class="total-amount">฿0.00</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ─── TOAST ───────────────────────────────────────────── -->
+  <div id="toast" class="toast" role="alert" aria-live="polite"></div>
+
+  <!-- ─── SCRIPTS ─────────────────────────────────────────── -->
+  <script src="script.js"></script>
+</body>
+</html>
